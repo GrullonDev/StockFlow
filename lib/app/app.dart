@@ -7,7 +7,9 @@ import 'package:inventory_system/app/theme.dart';
 import 'package:inventory_system/generated/l10n/app_localizations.dart';
 
 class StockFlowApp extends StatelessWidget {
-  const StockFlowApp({super.key});
+  const StockFlowApp({super.key, this.locale = const Locale('es')});
+
+  final Locale locale;
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +28,7 @@ class StockFlowApp extends StatelessWidget {
             ...AppLocalizations.localizationsDelegates,
           ],
           supportedLocales: AppLocalizations.supportedLocales,
-          locale: const Locale('es'),
+          locale: locale,
           routerConfig: router,
         );
       },

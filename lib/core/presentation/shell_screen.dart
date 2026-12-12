@@ -1,3 +1,4 @@
+import 'package:inventory_system/generated/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
@@ -5,26 +6,26 @@ class ShellScreen extends StatelessWidget {
   const ShellScreen({super.key, required this.child});
   final Widget child;
 
-  static const _destinations = [
+  List<NavigationDestination> destinations(AppLocalizations l) => [
     NavigationDestination(
-      icon: Icon(Icons.dashboard_outlined),
-      selectedIcon: Icon(Icons.dashboard),
-      label: 'Inicio',
+      icon: const Icon(Icons.dashboard_outlined),
+      selectedIcon: const Icon(Icons.dashboard),
+      label: l.dashboard,
     ),
     NavigationDestination(
-      icon: Icon(Icons.inventory_2_outlined),
-      selectedIcon: Icon(Icons.inventory_2),
-      label: 'Productos',
+      icon: const Icon(Icons.inventory_2_outlined),
+      selectedIcon: const Icon(Icons.inventory_2),
+      label: l.products,
     ),
     NavigationDestination(
-      icon: Icon(Icons.category_outlined),
-      selectedIcon: Icon(Icons.category),
-      label: 'Categorías',
+      icon: const Icon(Icons.category_outlined),
+      selectedIcon: const Icon(Icons.category),
+      label: l.categories,
     ),
     NavigationDestination(
-      icon: Icon(Icons.settings_outlined),
-      selectedIcon: Icon(Icons.settings),
-      label: 'Ajustes',
+      icon: const Icon(Icons.settings_outlined),
+      selectedIcon: const Icon(Icons.settings),
+      label: l.settings,
     ),
   ];
 
@@ -40,6 +41,7 @@ class ShellScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tabs = destinations(AppLocalizations.of(context)!);
     final index = _currentIndex(context);
     final isWide = MediaQuery.sizeOf(context).width >= 768;
 
@@ -51,7 +53,7 @@ class ShellScreen extends StatelessWidget {
               selectedIndex: index,
               onDestinationSelected: (i) => context.go(_paths[i]),
               labelType: NavigationRailLabelType.all,
-              destinations: _destinations
+              destinations: tabs
                   .map(
                     (d) => NavigationRailDestination(
                       icon: d.icon,
@@ -73,7 +75,7 @@ class ShellScreen extends StatelessWidget {
       bottomNavigationBar: NavigationBar(
         selectedIndex: index,
         onDestinationSelected: (i) => context.go(_paths[i]),
-        destinations: _destinations,
+        destinations: tabs,
       ),
     );
   }

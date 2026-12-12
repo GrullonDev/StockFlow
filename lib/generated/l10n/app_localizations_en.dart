@@ -117,105 +117,105 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adjustment => 'Adjustment';
 
   @override
-  String get enter => 'Entrar a la demo';
+  String get enter => 'Enter demo';
 
   @override
   String get session =>
-      'Inventario de ejemplo. Tus cambios solo duran esta sesión y se pierden al recargar o reiniciar.';
+      'Sample inventory. Changes last for this session and disappear on reload or reset.';
 
   @override
   String get demo => 'DEMO';
 
   @override
-  String get allGroups => 'Todas';
+  String get allGroups => 'All';
 
   @override
-  String get piece => 'pieza';
+  String get piece => 'piece';
 
   @override
-  String get box => 'caja';
+  String get box => 'box';
 
   @override
-  String get pack => 'paquete';
+  String get pack => 'pack';
 
   @override
-  String get editItem => 'Editar';
+  String get editItem => 'Edit';
 
   @override
-  String get resetDemo => 'Reiniciar demo y borrar cambios';
+  String get resetDemo => 'Reset demo and discard changes';
 
   @override
   String get pickFailed =>
-      'No se pudo abrir la foto. Usa la galería o elige una imagen válida de hasta 10 MB.';
+      'Could not open photo. Use the gallery or choose a valid image up to 10 MB.';
 
   @override
-  String get needPhoto => 'Elige una foto para continuar.';
+  String get needPhoto => 'Choose a photo to continue.';
 
   @override
   String get manual =>
-      'Solo hay sugerencias para las fotos de ejemplo. No analizamos esta imagen. Completa los datos manualmente.';
+      'Only sample photos have suggestions. This image was not analyzed. Enter details manually.';
 
   @override
-  String get samples => 'Fotos de ejemplo';
+  String get samples => 'Sample photos';
 
   @override
-  String get camera => 'Cámara';
+  String get camera => 'Camera';
 
   @override
-  String get gallery => 'Galería';
+  String get gallery => 'Gallery';
 
   @override
-  String get upload => 'Subir imagen';
+  String get upload => 'Upload image';
 
   @override
-  String get suggest => 'Sugerir desde una foto (demo)';
+  String get suggest => 'Suggest from a photo (demo)';
 
   @override
-  String get brand => 'Marca del vendedor';
+  String get brand => 'Seller brand';
 
   @override
-  String get requiredField => 'Campo obligatorio';
+  String get requiredField => 'Required field';
 
   @override
-  String get integerHint => 'Usa de 1 a 9 dígitos, sin decimales.';
+  String get integerHint => 'Use 1 to 9 digits without decimals.';
 
   @override
-  String get measure => 'Unidad de medida';
+  String get measure => 'Unit of measure';
 
   @override
-  String get review => 'Revisar sugerencia';
+  String get review => 'Review suggestion';
 
   @override
   String get visibleOnly =>
-      'Ejemplo fijo. Solo se cuentan unidades visibles, sin estimar el contenido de envases cerrados.';
+      'Fixed example. Only visible units count. Contents of sealed packages are unknown.';
 
   @override
-  String get apply => 'Aplicar al formulario';
+  String get apply => 'Apply to form';
 
   @override
-  String get retry => 'No se pudo completar. Intenta de nuevo.';
+  String get retry => 'Could not complete. Try again.';
 
   @override
-  String get copied => 'Texto copiado';
+  String get copied => 'Text copied';
 
   @override
-  String get preview => 'Vista previa';
+  String get preview => 'Preview';
 
   @override
-  String get caption => 'Texto de la publicación';
+  String get caption => 'Post text';
 
   @override
-  String get downloadImage => 'Descargar imagen';
+  String get downloadImage => 'Download image';
 
   @override
-  String get copyText => 'Copiar texto';
+  String get copyText => 'Copy text';
 
   @override
-  String get pieces => 'piezas';
+  String get pieces => 'pieces';
 
   @override
-  String get boxes => 'cajas';
+  String get boxes => 'boxes';
 
   @override
-  String get packs => 'paquetes';
+  String get packs => 'packs';
 }

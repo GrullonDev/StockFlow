@@ -26,3 +26,26 @@ fvm flutter analyze
 fvm flutter test
 fvm flutter build web --release
 ```
+
+## Antigravity y arranque en español
+
+Detén la sesión anterior en Antigravity. En Archivo → Abrir carpeta, abre
+`~/Developer/.worktrees/StockFlow/codex-client-demo`. Desde una terminal nueva en esa carpeta ejecuta
+
+```sh
+pwd
+git branch --show-current
+git rev-parse HEAD
+fvm flutter --version
+fvm flutter pub get
+fvm flutter run -d chrome -t lib/main.dart
+```
+
+Confirma la rama codex/client-demo y Flutter 3.50.0. Usa la ventana nueva de Chrome. El reinicio en caliente de una sesión abierta desde otro directorio conserva el proyecto anterior.
+
+La aplicación registra los delegados de material_ui y cupertino_ui además de los generados. El aviso de synthetic-package es independiente de la resolución de MaterialLocalizations. Para probar el compilado web en una ventana privada abre http://127.0.0.1:8713/ después de ejecutar
+
+```sh
+fvm flutter build web --release -t lib/main.dart
+python3 -m http.server 8713 --bind 127.0.0.1 --directory build/web
+```
