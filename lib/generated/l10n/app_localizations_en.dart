@@ -121,7 +121,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get session =>
-      'Sample inventory. Changes last for this session and disappear on reload or reset.';
+      'Demo products and photos are stored only in this browser or device.';
 
   @override
   String get demo => 'DEMO';
@@ -218,4 +218,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get packs => 'packs';
+
+  @override
+  String get discardQuestion => 'Discard unsaved changes?';
+
+  @override
+  String get discard => 'Discard';
+
+  @override
+  String get resetQuestion => 'Delete changes and restore sample items only?';
+
+  @override
+  String get resetNow => 'Restore samples';
+
+  @override
+  String get resetDone => 'Samples restored';
+
+  @override
+  String get savedHere => 'Product saved locally';
+
+  @override
+  String get saveFailed =>
+      'Could not save. Check available storage and try again.';
+
+  @override
+  String get loadFailed =>
+      'Could not load local inventory. Your data was not replaced.';
+
+  @override
+  String get retryLoad => 'Try again';
 }

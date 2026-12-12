@@ -121,7 +121,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get session =>
-      'Inventario de ejemplo. Tus cambios solo duran esta sesión y se pierden al recargar o reiniciar.';
+      'Tus productos y fotos de ejemplo se guardan solo en este navegador o dispositivo.';
 
   @override
   String get demo => 'DEMO';
@@ -218,4 +218,34 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get packs => 'paquetes';
+
+  @override
+  String get discardQuestion => '¿Descartar los cambios sin guardar?';
+
+  @override
+  String get discard => 'Descartar';
+
+  @override
+  String get resetQuestion =>
+      '¿Borrar los cambios y restaurar solo los ejemplos?';
+
+  @override
+  String get resetNow => 'Restaurar ejemplos';
+
+  @override
+  String get resetDone => 'Ejemplos restaurados';
+
+  @override
+  String get savedHere => 'Producto guardado localmente';
+
+  @override
+  String get saveFailed =>
+      'No se pudo guardar. Revisa el espacio disponible y vuelve a intentarlo.';
+
+  @override
+  String get loadFailed =>
+      'No se pudo cargar el inventario local. Los datos no se han reemplazado.';
+
+  @override
+  String get retryLoad => 'Volver a intentar';
 }

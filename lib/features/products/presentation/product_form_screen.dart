@@ -1,3 +1,7 @@
+import 'package:inventory_system/features/products/data/catalog_repository.dart';
+
+import 'confirm.dart';
+
 import 'package:flutter/services.dart' show LengthLimitingTextInputFormatter;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -13,10 +17,10 @@ class ProductFormScreen extends ConsumerStatefulWidget {
   const ProductFormScreen({super.key, this.item});
   final Item? item;
   @override
-  ConsumerState<ProductFormScreen> createState() => _FormState();
+  ConsumerState<ProductFormScreen> createState() => ProductFormState();
 }
 
-class _FormState extends ConsumerState<ProductFormScreen> {
+class ProductFormState extends ConsumerState<ProductFormScreen> {
   final key = GlobalKey<FormState>();
   late final title = TextEditingController(text: widget.item?.title);
   late final description = TextEditingController(
@@ -85,25 +89,64 @@ class _FormState extends ConsumerState<ProductFormScreen> {
     }
   }
 
-  void save() {
+  bool saved = false;
+  Future<bool>? pendingExit;
+  Future<bool> allowExit() {
+    if (busy) return Future.value(false);
+    final old = widget.item;
+    final unchanged =
+        title.text == (old?.title ?? '') &&
+        description.text == (old?.description ?? '') &&
+        brand.text == (old?.brand ?? '') &&
+        stock.category.text == (old?.stock.category ?? '') &&
+        stock.quantity.text == (old?.stock.count.toString() ?? '') &&
+        stock.unit == (old?.stock.unit ?? Measure.piece) &&
+        photo == old?.photo;
+    if (saved || unchanged) return Future.value(true);
+    final l = AppLocalizations.of(context)!;
+    return pendingExit ??= confirm(
+      context,
+      l.discardQuestion,
+      l.discard,
+    ).whenComplete(() => pendingExit = null);
+  }
+
+  void back() => context.go('/products');
+  Future<void> save() async {
+    final l = AppLocalizations.of(context)!;
     final valid = key.currentState!.validate();
     if (photo == null) {
       setState(() => error = AppLocalizations.of(context)!.needPhoto);
     }
     if (!valid || photo == null) return;
-    ref
-        .read(catalog.notifier)
-        .save(
-          Item(
-            widget.item?.id ?? ref.read(catalog).length,
-            title.text.trim(),
-            description.text.trim(),
-            brand.text.trim(),
-            photo!,
-            stock.value,
-          ),
-        );
-    context.go('/products');
+    setState(() => busy = true);
+    try {
+      await ref
+          .read(catalog.notifier)
+          .save(
+            Item(
+              widget.item?.id ??
+                  ref
+                      .read(catalog)
+                      .requireValue
+                      .fold<int>(0, (id, p) => p.id >= id ? p.id + 1 : id),
+              title.text.trim(),
+              description.text.trim(),
+              brand.text.trim(),
+              photo!,
+              stock.value,
+            ),
+          );
+      if (!mounted) return;
+      saved = true;
+      feedbackMessage(context, l.savedHere);
+    } catch (_) {
+      if (mounted) feedbackMessage(context, l.saveFailed);
+      return;
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+    if (mounted) back();
   }
 
   @override
@@ -111,6 +154,7 @@ class _FormState extends ConsumerState<ProductFormScreen> {
     final l = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
+        leading: BackButton(onPressed: back),
         title: Text(widget.item == null ? l.newProduct : l.editProduct),
       ),
       body: SingleChildScrollView(
@@ -191,9 +235,7 @@ class _FormState extends ConsumerState<ProductFormScreen> {
                     child: Text(l.save),
                   ),
                   TextButton(
-                    onPressed: () => context.canPop()
-                        ? context.pop()
-                        : context.go('/products'),
+                    onPressed: busy ? null : back,
                     child: Text(l.cancel),
                   ),
                 ],

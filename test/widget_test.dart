@@ -1,3 +1,7 @@
+import 'package:inventory_system/features/products/data/catalog_repository.dart';
+
+import 'memory_store.dart';
+
 import 'package:cupertino_ui/cupertino_ui.dart'
     show GlobalCupertinoLocalizations;
 import 'package:flutter/services.dart';
@@ -61,7 +65,12 @@ void main() {
     }
 
     Future<void> press(String s) => tap(find.text(s));
-    await t.pumpWidget(const ProviderScope(child: StockFlowApp()));
+    await t.pumpWidget(
+      ProviderScope(
+        overrides: [snapshotStore.overrideWithValue(MemoryStore())],
+        child: const StockFlowApp(),
+      ),
+    );
     await t.pumpAndSettle();
     await press('Entrar a la demo');
     await press('Regalos');
@@ -101,7 +110,17 @@ void main() {
     expect(find.text('37'), findsOneWidget);
     await press(suggest);
     await press('Aplicar al formulario');
+    await tap(find.byType(BackButton));
+    await tap(
+      find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.text('Cancelar'),
+      ),
+    );
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(find.text('2'), findsOneWidget);
     await press('Cancelar');
+    await press('Descartar');
     expect(find.textContaining('37'), findsOneWidget);
     await press('Editar');
     await t.enterText(fields.first, 'Sol');
@@ -117,6 +136,9 @@ void main() {
     await t.pumpAndSettle();
     await press('Ajustes');
     await press('Reiniciar demo y borrar cambios');
+    await press('Cancelar');
+    await press('Reiniciar demo y borrar cambios');
+    await press('Restaurar ejemplos');
     await press('Entrar a la demo');
     expect(find.text('Sol'), findsNothing);
   });

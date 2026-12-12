@@ -15,7 +15,7 @@ Para Android o iOS ejecuta `fvm flutter devices` y luego `fvm flutter run -d <id
 2. Crea un producto y elige una foto de ejemplo. En **Sugerir desde una foto (demo)** revisa la categoría, cantidad y unidad. La sugerencia es fija según la foto seleccionada. Solo cuenta piezas visibles o una caja cerrada. Aplicar modifica el borrador. Guardar modifica el catálogo.
 3. Edita un producto. Usa una imagen propia desde el navegador o la galería si se rechaza la cámara. Las fotos externas, incluso copias de los ejemplos, requieren entrada manual.
 4. Pulsa **Compartir**. Revisa la imagen con marca y edita el texto por separado. En web descarga el PNG y copia el texto. En móvil elige un destino en el menú del sistema o cancela. Cada aplicación decide si acepta imagen y texto. No se publica automáticamente.
-5. **Ajustes → Reiniciar demo y borrar cambios** restaura los ejemplos. Recargar la página o cerrar el proceso también pierde la sesión. Los archivos descargados y el portapapeles quedan fuera del reinicio.
+5. **Ajustes → Reiniciar demo y borrar cambios** pide confirmación antes de restaurar solo los ejemplos. El catálogo y las fotos sobreviven al reinicio en el almacenamiento privado de la app o en IndexedDB del mismo perfil y origen web (incluido el puerto). Usa una sola pestaña. Borrar los datos del sitio, usar una ventana privada o desinstalar la app puede eliminar el inventario. Los archivos descargados y el portapapeles quedan fuera del reinicio.
 
 La cantidad es un dato editable de demostración. No hay identificación de usuarios, sincronización, movimientos reales ni análisis de imágenes. Las clases Firebase heredadas quedan fuera del flujo. El proveedor suggestions se puede sustituir en Riverpod. La dependencia directa web (Dart, BSD, ya transitiva) permite descargar el PNG mediante Blob sin subir archivos.
 
@@ -30,7 +30,7 @@ fvm flutter build web --release
 ## Antigravity y arranque en español
 
 Detén la sesión anterior en Antigravity. En Archivo → Abrir carpeta, abre
-`~/Developer/.worktrees/StockFlow/codex-client-demo`. Desde una terminal nueva en esa carpeta ejecuta
+`~/Developer/.worktrees/StockFlow/codex-inventory-continuity`. Desde una terminal nueva en esa carpeta ejecuta
 
 ```sh
 pwd
@@ -41,7 +41,7 @@ fvm flutter pub get
 fvm flutter run -d chrome -t lib/main.dart
 ```
 
-Confirma la rama codex/client-demo y Flutter 3.50.0. Usa la ventana nueva de Chrome. El reinicio en caliente de una sesión abierta desde otro directorio conserva el proyecto anterior.
+Confirma la rama codex/inventory-continuity y Flutter 3.50.0. Usa la ventana nueva de Chrome. El reinicio en caliente de una sesión abierta desde otro directorio conserva el proyecto anterior.
 
 La aplicación registra los delegados de material_ui y cupertino_ui además de los generados. El aviso de synthetic-package es independiente de la resolución de MaterialLocalizations. Para probar el compilado web en una ventana privada abre http://127.0.0.1:8713/ después de ejecutar
 

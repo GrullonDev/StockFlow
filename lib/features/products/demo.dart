@@ -84,12 +84,3 @@ const seeds = [
     (count: 9, category: 'Decoración', unit: Measure.piece),
   ),
 ];
-
-class Catalog extends Notifier<List<Item>> {
-  @override
-  List<Item> build() => seeds;
-  void save(Item item) =>
-      state = [item, ...state.where((e) => e.id != item.id)];
-}
-
-final catalog = NotifierProvider<Catalog, List<Item>>(Catalog.new);

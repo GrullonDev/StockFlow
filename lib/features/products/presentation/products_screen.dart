@@ -1,8 +1,11 @@
+import 'package:inventory_system/features/products/data/catalog_repository.dart';
+
+import 'confirm.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:inventory_system/generated/l10n/app_localizations.dart';
-import 'package:inventory_system/features/products/demo.dart';
 
 class ProductsScreen extends ConsumerStatefulWidget {
   const ProductsScreen({super.key, required this.page, this.category});
@@ -17,7 +20,7 @@ class _ProductsState extends ConsumerState<ProductsScreen> {
   late String? category = widget.category;
   @override
   Widget build(BuildContext context) {
-    final items = ref.watch(catalog);
+    final items = ref.watch(catalog).requireValue;
     final l = AppLocalizations.of(context)!;
     final groups = items.map((i) => i.stock.category).toSet();
     final list = items
@@ -160,9 +163,20 @@ class _ProductsState extends ConsumerState<ProductsScreen> {
               Text(l.session),
               const SizedBox(height: 24),
               FilledButton(
-                onPressed: () {
-                  ref.invalidate(catalog);
-                  context.go('/login');
+                onPressed: () async {
+                  if (!await confirm(context, l.resetQuestion, l.resetNow) ||
+                      !context.mounted) {
+                    return;
+                  }
+                  try {
+                    await ref.read(catalog.notifier).reset();
+                    if (context.mounted) {
+                      feedbackMessage(context, l.resetDone);
+                      context.go('/login');
+                    }
+                  } catch (_) {
+                    if (context.mounted) feedbackMessage(context, l.saveFailed);
+                  }
                 },
                 child: Text(l.resetDemo),
               ),

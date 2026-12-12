@@ -36,7 +36,7 @@
   "stockOut": "Salida",
   "adjustment": "Ajuste",
   "enter": "Entrar a la demo",
-  "session": "Inventario de ejemplo. Tus cambios solo duran esta sesión y se pierden al recargar o reiniciar.",
+  "session": "Tus productos y fotos de ejemplo se guardan solo en este navegador o dispositivo.",
   "demo": "DEMO",
   "allGroups": "Todas",
   "piece": "pieza",
@@ -67,5 +67,14 @@
   "copyText": "Copiar texto",
   "pieces": "piezas",
   "boxes": "cajas",
-  "packs": "paquetes"
+  "packs": "paquetes",
+  "discardQuestion": "¿Descartar los cambios sin guardar?",
+  "discard": "Descartar",
+  "resetQuestion": "¿Borrar los cambios y restaurar solo los ejemplos?",
+  "resetNow": "Restaurar ejemplos",
+  "resetDone": "Ejemplos restaurados",
+  "savedHere": "Producto guardado localmente",
+  "saveFailed": "No se pudo guardar. Revisa el espacio disponible y vuelve a intentarlo.",
+  "loadFailed": "No se pudo cargar el inventario local. Los datos no se han reemplazado.",
+  "retryLoad": "Volver a intentar"
 }

@@ -318,7 +318,7 @@ abstract class AppLocalizations {
   /// No description provided for @session.
   ///
   /// In es, this message translates to:
-  /// **'Inventario de ejemplo. Tus cambios solo duran esta sesión y se pierden al recargar o reiniciar.'**
+  /// **'Tus productos y fotos de ejemplo se guardan solo en este navegador o dispositivo.'**
   String get session;
 
   /// No description provided for @demo.
@@ -506,6 +506,60 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'paquetes'**
   String get packs;
+
+  /// No description provided for @discardQuestion.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Descartar los cambios sin guardar?'**
+  String get discardQuestion;
+
+  /// No description provided for @discard.
+  ///
+  /// In es, this message translates to:
+  /// **'Descartar'**
+  String get discard;
+
+  /// No description provided for @resetQuestion.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Borrar los cambios y restaurar solo los ejemplos?'**
+  String get resetQuestion;
+
+  /// No description provided for @resetNow.
+  ///
+  /// In es, this message translates to:
+  /// **'Restaurar ejemplos'**
+  String get resetNow;
+
+  /// No description provided for @resetDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Ejemplos restaurados'**
+  String get resetDone;
+
+  /// No description provided for @savedHere.
+  ///
+  /// In es, this message translates to:
+  /// **'Producto guardado localmente'**
+  String get savedHere;
+
+  /// No description provided for @saveFailed.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo guardar. Revisa el espacio disponible y vuelve a intentarlo.'**
+  String get saveFailed;
+
+  /// No description provided for @loadFailed.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo cargar el inventario local. Los datos no se han reemplazado.'**
+  String get loadFailed;
+
+  /// No description provided for @retryLoad.
+  ///
+  /// In es, this message translates to:
+  /// **'Volver a intentar'**
+  String get retryLoad;
 }
 
 class _AppLocalizationsDelegate

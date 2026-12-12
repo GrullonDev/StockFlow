@@ -1,1 +1,2 @@
 ADR 001. Single local demo operator. Riverpod session owns immutable snapshots. Only explicit save writes. Fixture lookup by asset identity, device picker and share adapters. No accounts, remote storage or production permissions.
+ADR 002. Persist a versioned JSON catalog with embedded upload bytes in one IndexedDB transaction or via an atomic file rename in application support. Publish Riverpod state after the write succeeds. Single-writer demo only. Missing storage seeds the fixtures. Invalid storage reports failure without overwriting data.
