@@ -76,5 +76,17 @@
   "savedHere": "Product saved locally",
   "saveFailed": "Could not save. Check available storage and try again.",
   "loadFailed": "Could not load local inventory. Your data was not replaced.",
-  "retryLoad": "Try again"
+  "retryLoad": "Try again",
+  "recount": "Recount",
+  "latestChanges": "Recent changes",
+  "noChanges": "No changes yet",
+  "stockSaved": "Change saved locally",
+  "insufficient": "Insufficient stock",
+  "positiveAmount": "Enter an amount greater than zero",
+  "currentStock": "Current stock",
+  "newTotal": "New total",
+  "reason": "Reason",
+  "confirmChange": "Confirm change",
+  "stockAction": "Stock",
+  "staleCatalog": "Inventory changed in another tab. Copy your edits and reload before continuing."
 }

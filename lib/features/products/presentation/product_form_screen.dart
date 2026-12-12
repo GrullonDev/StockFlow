@@ -1,6 +1,7 @@
 import 'package:inventory_system/features/products/data/catalog_repository.dart';
 
 import 'confirm.dart';
+import 'unload_stub.dart' if (dart.library.js_interop) 'unload_web.dart';
 
 import 'package:flutter/services.dart' show LengthLimitingTextInputFormatter;
 import 'package:material_ui/material_ui.dart';
@@ -31,8 +32,16 @@ class ProductFormState extends ConsumerState<ProductFormScreen> {
   late Photo? photo = widget.item?.photo;
   bool busy = false;
   String? error;
+  late final VoidCallback stopGuard;
+  @override
+  void initState() {
+    super.initState();
+    stopGuard = guardUnload(() => !saved && dirty);
+  }
+
   @override
   void dispose() {
+    stopGuard();
     title.dispose();
     description.dispose();
     brand.dispose();
@@ -91,8 +100,7 @@ class ProductFormState extends ConsumerState<ProductFormScreen> {
 
   bool saved = false;
   Future<bool>? pendingExit;
-  Future<bool> allowExit() {
-    if (busy) return Future.value(false);
+  bool get dirty {
     final old = widget.item;
     final unchanged =
         title.text == (old?.title ?? '') &&
@@ -102,7 +110,12 @@ class ProductFormState extends ConsumerState<ProductFormScreen> {
         stock.quantity.text == (old?.stock.count.toString() ?? '') &&
         stock.unit == (old?.stock.unit ?? Measure.piece) &&
         photo == old?.photo;
-    if (saved || unchanged) return Future.value(true);
+    return !unchanged;
+  }
+
+  Future<bool> allowExit() {
+    if (busy) return Future.value(false);
+    if (saved || !dirty) return Future.value(true);
     final l = AppLocalizations.of(context)!;
     return pendingExit ??= confirm(
       context,
@@ -136,12 +149,13 @@ class ProductFormState extends ConsumerState<ProductFormScreen> {
               photo!,
               stock.value,
             ),
+            editReason: l.editProduct,
           );
       if (!mounted) return;
       saved = true;
       feedbackMessage(context, l.savedHere);
-    } catch (_) {
-      if (mounted) feedbackMessage(context, l.saveFailed);
+    } catch (e) {
+      if (mounted) feedbackMessage(context, saveError(l, e));
       return;
     } finally {
       if (mounted) setState(() => busy = false);

@@ -76,5 +76,17 @@
   "savedHere": "Producto guardado localmente",
   "saveFailed": "No se pudo guardar. Revisa el espacio disponible y vuelve a intentarlo.",
   "loadFailed": "No se pudo cargar el inventario local. Los datos no se han reemplazado.",
-  "retryLoad": "Volver a intentar"
+  "retryLoad": "Volver a intentar",
+  "recount": "Recuento",
+  "latestChanges": "Últimos movimientos",
+  "noChanges": "Todavía no hay movimientos",
+  "stockSaved": "Cambio guardado localmente",
+  "insufficient": "Stock insuficiente",
+  "positiveAmount": "Usa una cantidad mayor que cero",
+  "currentStock": "Stock actual",
+  "newTotal": "Nuevo total",
+  "reason": "Motivo",
+  "confirmChange": "Confirmar cambio",
+  "stockAction": "Stock",
+  "staleCatalog": "El inventario cambió en otra pestaña. Copia tus cambios y recarga antes de continuar."
 }

@@ -1,4 +1,5 @@
 import 'package:inventory_system/features/products/data/catalog_repository.dart';
+import 'package:inventory_system/features/products/presentation/confirm.dart';
 import 'package:cupertino_ui/cupertino_ui.dart'
     show GlobalCupertinoLocalizations;
 import 'package:material_ui/material_ui.dart';
@@ -40,6 +41,29 @@ class StockFlowApp extends StatelessWidget {
                                 TextButton(
                                   onPressed: () => ref.invalidate(catalog),
                                   child: Text(l.retryLoad),
+                                ),
+                                TextButton(
+                                  onPressed: () async {
+                                    if (!await confirm(
+                                          context,
+                                          l.resetQuestion,
+                                          l.resetNow,
+                                        ) ||
+                                        !context.mounted) {
+                                      return;
+                                    }
+                                    try {
+                                      await ref.read(catalog.notifier).reset();
+                                    } catch (e) {
+                                      if (context.mounted) {
+                                        feedbackMessage(
+                                          context,
+                                          saveError(l, e),
+                                        );
+                                      }
+                                    }
+                                  },
+                                  child: Text(l.resetDemo),
                                 ),
                               ],
                             ),

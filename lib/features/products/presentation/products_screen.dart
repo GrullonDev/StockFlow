@@ -1,6 +1,7 @@
 import 'package:inventory_system/features/products/data/catalog_repository.dart';
 
 import 'confirm.dart';
+import 'stock_dialog.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -125,7 +126,7 @@ class _ProductsState extends ConsumerState<ProductsScreen> {
                                         style: theme.textTheme.titleLarge,
                                       ),
                                       Text(
-                                        '${l.quantity} · ${item.stock.count} ${(item.stock.count == 1 ? [l.piece, l.box, l.pack] : [l.pieces, l.boxes, l.packs])[item.stock.unit.index]}',
+                                        '${l.quantity} · ${amountText(l, item.stock.count, item.stock.unit)}',
                                       ),
                                       const Divider(),
                                       Wrap(
@@ -145,6 +146,12 @@ class _ProductsState extends ConsumerState<ProductsScreen> {
                                               '/products/${item.id}/share',
                                             ),
                                             label: Text(l.share),
+                                          ),
+                                          TextButton.icon(
+                                            onPressed: () =>
+                                                openStock(context, item),
+                                            icon: const Icon(Icons.swap_vert),
+                                            label: Text(l.stockAction),
                                           ),
                                         ],
                                       ),
@@ -174,8 +181,10 @@ class _ProductsState extends ConsumerState<ProductsScreen> {
                       feedbackMessage(context, l.resetDone);
                       context.go('/login');
                     }
-                  } catch (_) {
-                    if (context.mounted) feedbackMessage(context, l.saveFailed);
+                  } catch (e) {
+                    if (context.mounted) {
+                      feedbackMessage(context, saveError(l, e));
+                    }
                   }
                 },
                 child: Text(l.resetDemo),
@@ -204,6 +213,7 @@ class _ProductsState extends ConsumerState<ProductsScreen> {
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => context.go('/categories'),
               ),
+              LatestChanges(items),
             ],
           ],
         ),

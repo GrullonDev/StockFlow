@@ -1,5 +1,8 @@
 import 'dart:typed_data';
 
+import 'stock.dart';
+export 'stock.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -21,8 +24,6 @@ class Upload extends Photo {
   @override
   ImageProvider get image => MemoryImage(data);
 }
-
-enum Measure { piece, box, pack }
 
 typedef Suggestion = ({int count, String category, Measure unit});
 
@@ -49,12 +50,24 @@ class Item {
     this.description,
     this.brand,
     this.photo,
-    this.stock,
-  );
+    this.stock, {
+    this.history = const [],
+  });
   final int id;
   final String title, description, brand;
   final Photo photo;
   final Suggestion stock;
+  final List<Movement> history;
+  Item withHistory(List<Movement> entries, {int? count}) => Item(
+    id,
+    title,
+    description,
+    brand,
+    photo,
+    (category: stock.category, unit: stock.unit, count: count ?? stock.count),
+    history: entries,
+  );
+
   String get caption => '$title\n$description\n$brand · ${stock.category}';
 }
 

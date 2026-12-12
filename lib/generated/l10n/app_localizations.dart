@@ -560,6 +560,78 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Volver a intentar'**
   String get retryLoad;
+
+  /// No description provided for @recount.
+  ///
+  /// In es, this message translates to:
+  /// **'Recuento'**
+  String get recount;
+
+  /// No description provided for @latestChanges.
+  ///
+  /// In es, this message translates to:
+  /// **'Últimos movimientos'**
+  String get latestChanges;
+
+  /// No description provided for @noChanges.
+  ///
+  /// In es, this message translates to:
+  /// **'Todavía no hay movimientos'**
+  String get noChanges;
+
+  /// No description provided for @stockSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambio guardado localmente'**
+  String get stockSaved;
+
+  /// No description provided for @insufficient.
+  ///
+  /// In es, this message translates to:
+  /// **'Stock insuficiente'**
+  String get insufficient;
+
+  /// No description provided for @positiveAmount.
+  ///
+  /// In es, this message translates to:
+  /// **'Usa una cantidad mayor que cero'**
+  String get positiveAmount;
+
+  /// No description provided for @currentStock.
+  ///
+  /// In es, this message translates to:
+  /// **'Stock actual'**
+  String get currentStock;
+
+  /// No description provided for @newTotal.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo total'**
+  String get newTotal;
+
+  /// No description provided for @reason.
+  ///
+  /// In es, this message translates to:
+  /// **'Motivo'**
+  String get reason;
+
+  /// No description provided for @confirmChange.
+  ///
+  /// In es, this message translates to:
+  /// **'Confirmar cambio'**
+  String get confirmChange;
+
+  /// No description provided for @stockAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Stock'**
+  String get stockAction;
+
+  /// No description provided for @staleCatalog.
+  ///
+  /// In es, this message translates to:
+  /// **'El inventario cambió en otra pestaña. Copia tus cambios y recarga antes de continuar.'**
+  String get staleCatalog;
 }
 
 class _AppLocalizationsDelegate

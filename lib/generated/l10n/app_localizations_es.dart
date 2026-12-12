@@ -248,4 +248,41 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get retryLoad => 'Volver a intentar';
+
+  @override
+  String get recount => 'Recuento';
+
+  @override
+  String get latestChanges => 'Últimos movimientos';
+
+  @override
+  String get noChanges => 'Todavía no hay movimientos';
+
+  @override
+  String get stockSaved => 'Cambio guardado localmente';
+
+  @override
+  String get insufficient => 'Stock insuficiente';
+
+  @override
+  String get positiveAmount => 'Usa una cantidad mayor que cero';
+
+  @override
+  String get currentStock => 'Stock actual';
+
+  @override
+  String get newTotal => 'Nuevo total';
+
+  @override
+  String get reason => 'Motivo';
+
+  @override
+  String get confirmChange => 'Confirmar cambio';
+
+  @override
+  String get stockAction => 'Stock';
+
+  @override
+  String get staleCatalog =>
+      'El inventario cambió en otra pestaña. Copia tus cambios y recarga antes de continuar.';
 }

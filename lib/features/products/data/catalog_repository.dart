@@ -40,6 +40,18 @@ class CatalogRepository {
     'category': item.stock.category,
     'quantity': item.stock.count,
     'unit': item.stock.unit.name,
+    'history': [
+      for (final m in item.history)
+        {
+          'type': m.type.name,
+          'before': m.before,
+          'after': m.after,
+          'unit': m.unit.name,
+          'previousUnit': m.previousUnit.name,
+          'reason': m.reason,
+          'time': m.timestamp.toIso8601String(),
+        },
+    ],
     'photo': switch (item.photo) {
       Sample(:final index) => index,
       Upload(:final data) => base64Encode(data),
@@ -64,6 +76,20 @@ class CatalogRepository {
         count: count,
         unit: Measure.values.byName(map['unit'] as String),
       ),
+      history: [
+        for (final row
+            in (map['history'] as List? ?? const [])
+                .cast<Map<String, dynamic>>())
+          Movement(
+            type: ActionType.values.byName(row['type']),
+            before: row['before'],
+            after: row['after'],
+            previousUnit: Measure.values.byName(row['previousUnit']),
+            unit: Measure.values.byName(row['unit']),
+            reason: row['reason'],
+            timestamp: DateTime.parse(row['time']),
+          ),
+      ],
     );
   }
 }
@@ -88,8 +114,50 @@ class Catalog extends AsyncNotifier<List<Item>> {
     }
   }
 
-  Future<void> save(Item item) =>
+  Future<void> _replace(Item item) =>
       _commit([item, ...state.requireValue.where((e) => e.id != item.id)]);
+  Future<void> save(Item item, {String? editReason}) async {
+    final previous = state.requireValue
+        .where((e) => e.id == item.id)
+        .firstOrNull;
+    if (previous == null) return _replace(item);
+    final changed =
+        item.stock.count != previous.stock.count ||
+        item.stock.unit != previous.stock.unit;
+    final updated = item.withHistory([
+      if (changed)
+        Movement.record(
+          type: ActionType.recount,
+          before: previous.stock.count,
+          amount: item.stock.count,
+          reason: editReason ?? '',
+          previousUnit: previous.stock.unit,
+          unit: item.stock.unit,
+        ),
+      ...previous.history,
+    ]);
+    await _replace(updated);
+  }
+
+  Future<void> adjust(
+    int id,
+    ActionType type,
+    int amount,
+    String reason,
+  ) async {
+    final item = state.requireValue.firstWhere((e) => e.id == id);
+    final movement = Movement.record(
+      type: type,
+      before: item.stock.count,
+      amount: amount,
+      unit: item.stock.unit,
+      reason: reason,
+    );
+    await _replace(
+      item.withHistory([movement, ...item.history], count: movement.after),
+    );
+  }
+
   Future<void> reset() => _commit(seeds);
 }
 

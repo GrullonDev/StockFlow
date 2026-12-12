@@ -6,6 +6,7 @@ import 'package:web/web.dart' as web;
 import 'store.dart';
 
 class LocalStore implements SnapshotStore {
+  String? _lastRead;
   static const table = 'snapshots';
   Future<web.IDBDatabase> _open() {
     final opened = Completer<web.IDBDatabase>();
@@ -39,11 +40,23 @@ class LocalStore implements SnapshotStore {
         done.completeError(StateError('IndexedDB transaction aborted'));
       }).toJS;
       final key = 'catalog'.toJS;
-      final request = value == null
-          ? store.get(key)
-          : store.put(value.toJS, key);
+      final request = store.get(key);
+      // Compare and replace inside the same transaction to prevent a stale tab
+      // from erasing a newer product or stock change.
+      var stale = false;
+      if (value != null) {
+        request.onsuccess = ((web.Event _) {
+          if ((request.result as JSString?)?.toDart != _lastRead) {
+            stale = true;
+            return;
+          }
+          store.put(value.toJS, key);
+        }).toJS;
+      }
       await done.future;
-      return (request.result as JSString?)?.toDart;
+      if (stale) throw const StaleCatalog();
+      _lastRead = value ?? (request.result as JSString?)?.toDart;
+      return _lastRead;
     } finally {
       db.close();
     }

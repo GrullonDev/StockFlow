@@ -1,3 +1,5 @@
+import '../data/store.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:inventory_system/generated/l10n/app_localizations.dart';
 
@@ -26,6 +28,8 @@ Future<bool> confirm(
       false;
 }
 
+String saveError(AppLocalizations l, Object e) =>
+    e is StaleCatalog ? l.staleCatalog : l.saveFailed;
 void feedbackMessage(BuildContext context, String text) {
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
