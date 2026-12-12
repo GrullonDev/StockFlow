@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
 
@@ -113,4 +115,107 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get adjustment => 'Ajuste';
+
+  @override
+  String get enter => 'Entrar a la demo';
+
+  @override
+  String get session =>
+      'Inventario de ejemplo. Tus cambios solo duran esta sesión y se pierden al recargar o reiniciar.';
+
+  @override
+  String get demo => 'DEMO';
+
+  @override
+  String get allGroups => 'Todas';
+
+  @override
+  String get piece => 'pieza';
+
+  @override
+  String get box => 'caja';
+
+  @override
+  String get pack => 'paquete';
+
+  @override
+  String get editItem => 'Editar';
+
+  @override
+  String get resetDemo => 'Reiniciar demo y borrar cambios';
+
+  @override
+  String get pickFailed =>
+      'No se pudo abrir la foto. Usa la galería o elige una imagen válida de hasta 10 MB.';
+
+  @override
+  String get needPhoto => 'Elige una foto para continuar.';
+
+  @override
+  String get manual =>
+      'Solo hay sugerencias para las fotos de ejemplo. No analizamos esta imagen. Completa los datos manualmente.';
+
+  @override
+  String get samples => 'Fotos de ejemplo';
+
+  @override
+  String get camera => 'Cámara';
+
+  @override
+  String get gallery => 'Galería';
+
+  @override
+  String get upload => 'Subir imagen';
+
+  @override
+  String get suggest => 'Sugerir desde una foto (demo)';
+
+  @override
+  String get brand => 'Marca del vendedor';
+
+  @override
+  String get requiredField => 'Campo obligatorio';
+
+  @override
+  String get integerHint => 'Usa de 1 a 9 dígitos, sin decimales.';
+
+  @override
+  String get measure => 'Unidad de medida';
+
+  @override
+  String get review => 'Revisar sugerencia';
+
+  @override
+  String get visibleOnly =>
+      'Ejemplo fijo. Solo se cuentan unidades visibles, sin estimar el contenido de envases cerrados.';
+
+  @override
+  String get apply => 'Aplicar al formulario';
+
+  @override
+  String get retry => 'No se pudo completar. Intenta de nuevo.';
+
+  @override
+  String get copied => 'Texto copiado';
+
+  @override
+  String get preview => 'Vista previa';
+
+  @override
+  String get caption => 'Texto de la publicación';
+
+  @override
+  String get downloadImage => 'Descargar imagen';
+
+  @override
+  String get copyText => 'Copiar texto';
+
+  @override
+  String get pieces => 'piezas';
+
+  @override
+  String get boxes => 'cajas';
+
+  @override
+  String get packs => 'paquetes';
 }

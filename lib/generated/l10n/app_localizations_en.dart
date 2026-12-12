@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
 
@@ -113,4 +115,107 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adjustment => 'Adjustment';
+
+  @override
+  String get enter => 'Enter demo';
+
+  @override
+  String get session =>
+      'Sample inventory. Changes last for this session and disappear on reload or reset.';
+
+  @override
+  String get demo => 'DEMO';
+
+  @override
+  String get allGroups => 'All';
+
+  @override
+  String get piece => 'piece';
+
+  @override
+  String get box => 'box';
+
+  @override
+  String get pack => 'pack';
+
+  @override
+  String get editItem => 'Edit';
+
+  @override
+  String get resetDemo => 'Reset demo and discard changes';
+
+  @override
+  String get pickFailed =>
+      'Could not open photo. Use the gallery or choose a valid image up to 10 MB.';
+
+  @override
+  String get needPhoto => 'Choose a photo to continue.';
+
+  @override
+  String get manual =>
+      'Only sample photos have suggestions. This image was not analyzed. Enter details manually.';
+
+  @override
+  String get samples => 'Sample photos';
+
+  @override
+  String get camera => 'Camera';
+
+  @override
+  String get gallery => 'Gallery';
+
+  @override
+  String get upload => 'Upload image';
+
+  @override
+  String get suggest => 'Suggest from a photo (demo)';
+
+  @override
+  String get brand => 'Seller brand';
+
+  @override
+  String get requiredField => 'Required field';
+
+  @override
+  String get integerHint => 'Use 1 to 9 digits without decimals.';
+
+  @override
+  String get measure => 'Unit of measure';
+
+  @override
+  String get review => 'Review suggestion';
+
+  @override
+  String get visibleOnly =>
+      'Fixed example. Only visible units count. Contents of sealed packages are unknown.';
+
+  @override
+  String get apply => 'Apply to form';
+
+  @override
+  String get retry => 'Could not complete. Try again.';
+
+  @override
+  String get copied => 'Text copied';
+
+  @override
+  String get preview => 'Preview';
+
+  @override
+  String get caption => 'Post text';
+
+  @override
+  String get downloadImage => 'Download image';
+
+  @override
+  String get copyText => 'Copy text';
+
+  @override
+  String get pieces => 'pieces';
+
+  @override
+  String get boxes => 'boxes';
+
+  @override
+  String get packs => 'packs';
 }

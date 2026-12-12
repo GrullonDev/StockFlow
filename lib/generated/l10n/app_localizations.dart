@@ -1,3 +1,4 @@
+// ignore_for_file: deprecated_member_use
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -307,6 +308,204 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Ajuste'**
   String get adjustment;
+
+  /// No description provided for @enter.
+  ///
+  /// In es, this message translates to:
+  /// **'Entrar a la demo'**
+  String get enter;
+
+  /// No description provided for @session.
+  ///
+  /// In es, this message translates to:
+  /// **'Inventario de ejemplo. Tus cambios solo duran esta sesión y se pierden al recargar o reiniciar.'**
+  String get session;
+
+  /// No description provided for @demo.
+  ///
+  /// In es, this message translates to:
+  /// **'DEMO'**
+  String get demo;
+
+  /// No description provided for @allGroups.
+  ///
+  /// In es, this message translates to:
+  /// **'Todas'**
+  String get allGroups;
+
+  /// No description provided for @piece.
+  ///
+  /// In es, this message translates to:
+  /// **'pieza'**
+  String get piece;
+
+  /// No description provided for @box.
+  ///
+  /// In es, this message translates to:
+  /// **'caja'**
+  String get box;
+
+  /// No description provided for @pack.
+  ///
+  /// In es, this message translates to:
+  /// **'paquete'**
+  String get pack;
+
+  /// No description provided for @editItem.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar'**
+  String get editItem;
+
+  /// No description provided for @resetDemo.
+  ///
+  /// In es, this message translates to:
+  /// **'Reiniciar demo y borrar cambios'**
+  String get resetDemo;
+
+  /// No description provided for @pickFailed.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo abrir la foto. Usa la galería o elige una imagen válida de hasta 10 MB.'**
+  String get pickFailed;
+
+  /// No description provided for @needPhoto.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige una foto para continuar.'**
+  String get needPhoto;
+
+  /// No description provided for @manual.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo hay sugerencias para las fotos de ejemplo. No analizamos esta imagen. Completa los datos manualmente.'**
+  String get manual;
+
+  /// No description provided for @samples.
+  ///
+  /// In es, this message translates to:
+  /// **'Fotos de ejemplo'**
+  String get samples;
+
+  /// No description provided for @camera.
+  ///
+  /// In es, this message translates to:
+  /// **'Cámara'**
+  String get camera;
+
+  /// No description provided for @gallery.
+  ///
+  /// In es, this message translates to:
+  /// **'Galería'**
+  String get gallery;
+
+  /// No description provided for @upload.
+  ///
+  /// In es, this message translates to:
+  /// **'Subir imagen'**
+  String get upload;
+
+  /// No description provided for @suggest.
+  ///
+  /// In es, this message translates to:
+  /// **'Sugerir desde una foto (demo)'**
+  String get suggest;
+
+  /// No description provided for @brand.
+  ///
+  /// In es, this message translates to:
+  /// **'Marca del vendedor'**
+  String get brand;
+
+  /// No description provided for @requiredField.
+  ///
+  /// In es, this message translates to:
+  /// **'Campo obligatorio'**
+  String get requiredField;
+
+  /// No description provided for @integerHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Usa de 1 a 9 dígitos, sin decimales.'**
+  String get integerHint;
+
+  /// No description provided for @measure.
+  ///
+  /// In es, this message translates to:
+  /// **'Unidad de medida'**
+  String get measure;
+
+  /// No description provided for @review.
+  ///
+  /// In es, this message translates to:
+  /// **'Revisar sugerencia'**
+  String get review;
+
+  /// No description provided for @visibleOnly.
+  ///
+  /// In es, this message translates to:
+  /// **'Ejemplo fijo. Solo se cuentan unidades visibles, sin estimar el contenido de envases cerrados.'**
+  String get visibleOnly;
+
+  /// No description provided for @apply.
+  ///
+  /// In es, this message translates to:
+  /// **'Aplicar al formulario'**
+  String get apply;
+
+  /// No description provided for @retry.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo completar. Intenta de nuevo.'**
+  String get retry;
+
+  /// No description provided for @copied.
+  ///
+  /// In es, this message translates to:
+  /// **'Texto copiado'**
+  String get copied;
+
+  /// No description provided for @preview.
+  ///
+  /// In es, this message translates to:
+  /// **'Vista previa'**
+  String get preview;
+
+  /// No description provided for @caption.
+  ///
+  /// In es, this message translates to:
+  /// **'Texto de la publicación'**
+  String get caption;
+
+  /// No description provided for @downloadImage.
+  ///
+  /// In es, this message translates to:
+  /// **'Descargar imagen'**
+  String get downloadImage;
+
+  /// No description provided for @copyText.
+  ///
+  /// In es, this message translates to:
+  /// **'Copiar texto'**
+  String get copyText;
+
+  /// No description provided for @pieces.
+  ///
+  /// In es, this message translates to:
+  /// **'piezas'**
+  String get pieces;
+
+  /// No description provided for @boxes.
+  ///
+  /// In es, this message translates to:
+  /// **'cajas'**
+  String get boxes;
+
+  /// No description provided for @packs.
+  ///
+  /// In es, this message translates to:
+  /// **'paquetes'**
+  String get packs;
 }
 
 class _AppLocalizationsDelegate
