@@ -1,17 +1,28 @@
-# inventory_system
+# StockFlow · demo local
 
-A new Flutter project.
+Usa Flutter 3.50.0 y Dart 3.14.0 con FVM. Desde una copia limpia con el SDK instalado, ejecuta
 
-## Getting Started
+```sh
+fvm flutter pub get
+fvm flutter run -d chrome
+```
 
-This project is a starting point for a Flutter application.
+Para Android o iOS ejecuta `fvm flutter devices` y luego `fvm flutter run -d <id>` con el dispositivo desbloqueado y el entorno nativo preparado. iOS requiere firma para instalar en equipo físico. No hacen falta credenciales, archivos de Firebase ni claves de API para el flujo demo.
 
-A few resources to get you started if this is your first Flutter project:
+## Recorrido
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+1. Pulsa **Entrar a la demo**. Busca “Salvia” o filtra por categoría. Las tres fotos sintéticas originales están en assets/images.
+2. Crea un producto y elige una foto de ejemplo. En **Sugerir desde una foto (demo)** revisa la categoría, cantidad y unidad. La sugerencia es fija según la foto seleccionada. Solo cuenta piezas visibles o una caja cerrada. Aplicar modifica el borrador. Guardar modifica el catálogo.
+3. Edita un producto. Usa una imagen propia desde el navegador o la galería si se rechaza la cámara. Las fotos externas, incluso copias de los ejemplos, requieren entrada manual.
+4. Pulsa **Compartir**. Revisa la imagen con marca y edita el texto por separado. En web descarga el PNG y copia el texto. En móvil elige un destino en el menú del sistema o cancela. Cada aplicación decide si acepta imagen y texto. No se publica automáticamente.
+5. **Ajustes → Reiniciar demo y borrar cambios** restaura los ejemplos. Recargar la página o cerrar el proceso también pierde la sesión. Los archivos descargados y el portapapeles quedan fuera del reinicio.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+La cantidad es un dato editable de demostración. No hay identificación de usuarios, sincronización, movimientos reales ni análisis de imágenes. Las clases Firebase heredadas quedan fuera del flujo. El proveedor suggestions se puede sustituir en Riverpod. La dependencia directa web (Dart, BSD, ya transitiva) permite descargar el PNG mediante Blob sin subir archivos.
+
+## Verificación
+
+```sh
+fvm flutter analyze
+fvm flutter test
+fvm flutter build web --release
+```

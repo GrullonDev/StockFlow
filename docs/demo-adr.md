@@ -1,0 +1,1 @@
+ADR 001. Single local demo operator. Riverpod session owns immutable snapshots. Only explicit save writes. Fixture lookup by asset identity, device picker and share adapters. No accounts, remote storage or production permissions.
