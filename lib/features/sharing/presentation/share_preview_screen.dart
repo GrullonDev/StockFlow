@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:inventory_system/generated/l10n/app_localizations.dart';
 import 'package:inventory_system/features/products/demo.dart';
 
-import 'dart:ui' as ui;
+import 'share_card.dart';
 
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -12,18 +12,6 @@ import 'package:share_plus/share_plus.dart';
 
 import '../download_stub.dart'
     if (dart.library.js_interop) '../download_web.dart';
-
-Future<Uint8List> renderCard(GlobalKey key) async {
-  final boundary =
-      key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
-  final image = await boundary.toImage(pixelRatio: 1080 / boundary.size.width);
-  try {
-    return (await image.toByteData(format: ui.ImageByteFormat.png))!.buffer
-        .asUint8List();
-  } finally {
-    image.dispose();
-  }
-}
 
 class SharePreviewScreen extends StatefulWidget {
   const SharePreviewScreen({super.key, required this.item});
@@ -35,25 +23,41 @@ class SharePreviewScreen extends StatefulWidget {
 class _PreviewState extends State<SharePreviewScreen> {
   final card = GlobalKey();
   late final caption = TextEditingController(text: widget.item.caption);
-  bool ready = false, busy = false;
+  bool ready = false, failed = false, busy = false;
+  ImageStream? _stream;
+  ImageStreamListener? _listener;
+
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    var failed = false;
-    precacheImage(
-      widget.item.photo.image,
-      context,
-      onError: (e, s) {
-        failed = true;
-        if (mounted) message(AppLocalizations.of(context)!.retry);
+  void initState() {
+    super.initState();
+    // Fixed configuration so the decoded image never depends on the window.
+    final stream = widget.item.photo.image.resolve(
+      const ImageConfiguration(devicePixelRatio: 1),
+    );
+    final listener = ImageStreamListener(
+      (_, _) {
+        if (_stream == null) {
+          ready = true; // cached image delivered synchronously
+        } else if (mounted) {
+          setState(() => ready = true);
+        }
       },
-    ).then((_) {
-      if (mounted && !failed) setState(() => ready = true);
-    });
+      onError: (e, s) {
+        if (!mounted) return;
+        setState(() => failed = true);
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) message(AppLocalizations.of(context)!.retry);
+        });
+      },
+    );
+    _stream = stream;
+    _listener = listener;
+    stream.addListener(listener);
   }
 
   @override
   void dispose() {
+    if (_listener != null) _stream?.removeListener(_listener!);
     caption.dispose();
     super.dispose();
   }
@@ -71,7 +75,11 @@ class _PreviewState extends State<SharePreviewScreen> {
         if (mounted) message(l.copied);
         return;
       }
-      final bytes = await renderCard(card);
+      await WidgetsBinding.instance.endOfFrame;
+      if (!mounted) return;
+      final bytes = await renderCard(
+        card.currentContext!.findRenderObject()! as RenderRepaintBoundary,
+      );
       if (!mounted) return;
       if (kIsWeb) {
         download(bytes);
@@ -113,44 +121,40 @@ class _PreviewState extends State<SharePreviewScreen> {
             constraints: const BoxConstraints(maxWidth: 480),
             child: Column(
               children: [
-                RepaintBoundary(
-                  key: card,
-                  child: ColoredBox(
-                    color: theme.colorScheme.surface,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                AspectRatio(
+                  aspectRatio: shareCardWidth / shareCardHeight,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      border: Border.all(
+                        color: theme.colorScheme.outlineVariant,
+                      ),
+                    ),
+                    child: Stack(
+                      fit: StackFit.expand,
                       children: [
-                        ColoredBox(
-                          color: theme.colorScheme.primary,
-                          child: Padding(
-                            padding: const EdgeInsets.all(16),
-                            child: Text(
-                              p.brand,
-                              style: theme.textTheme.titleLarge?.copyWith(
-                                color: theme.colorScheme.onPrimary,
+                        Semantics(
+                          container: true,
+                          image: true,
+                          label: shareCardLabel(p),
+                          child: ExcludeSemantics(
+                            child: FittedBox(
+                              fit: BoxFit.contain,
+                              child: RepaintBoundary(
+                                key: card,
+                                child: ShareCard(
+                                  item: p,
+                                  photoLoaded: ready,
+                                  photoFailed: failed,
+                                ),
                               ),
                             ),
                           ),
                         ),
-                        Image(
-                          image: p.photo.image,
-                          height: 280,
-                          fit: BoxFit.contain,
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.all(16),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(p.stock.category),
-                              Text(
-                                p.title,
-                                style: theme.textTheme.headlineSmall,
-                              ),
-                              Text(p.description),
-                            ],
+                        if (!ready && !failed)
+                          Center(
+                            // Static on purpose: no endless animation while loading.
+                            child: Text(l.loading),
                           ),
-                        ),
                       ],
                     ),
                   ),
@@ -164,7 +168,7 @@ class _PreviewState extends State<SharePreviewScreen> {
                 ),
                 const SizedBox(height: 14),
                 FilledButton.icon(
-                  onPressed: busy || !ready ? null : () => export(),
+                  onPressed: busy || !ready || failed ? null : () => export(),
                   icon: Icon(kIsWeb ? Icons.download : Icons.ios_share),
                   label: Text(kIsWeb ? l.downloadImage : l.share),
                 ),
