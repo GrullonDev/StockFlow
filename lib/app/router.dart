@@ -7,9 +7,12 @@ import '../features/products/presentation/products_screen.dart';
 import '../features/products/presentation/product_form_screen.dart';
 import '../features/auth/presentation/login_screen.dart';
 import '../features/sharing/presentation/share_preview_screen.dart';
-import '../features/products/demo.dart';
+
+import 'package:inventory_system/features/products/data/catalog_repository.dart';
 
 final routerProvider = Provider((ref) {
+  final createKey = GlobalKey<ProductFormState>();
+  final editKey = GlobalKey<ProductFormState>();
   final router = GoRouter(
     initialLocation: '/login',
     routes: [
@@ -35,19 +38,24 @@ final routerProvider = Provider((ref) {
       ),
       GoRoute(
         path: '/products/new',
-        builder: (_, _) => const ProductFormScreen(),
+        onExit: (_, _) => createKey.currentState?.allowExit() ?? true,
+        builder: (_, _) => ProductFormScreen(key: createKey),
       ),
       for (final action in ['edit', 'share'])
         GoRoute(
           path: '/products/:id/$action',
+          onExit: action == 'edit'
+              ? (_, _) => editKey.currentState?.allowExit() ?? true
+              : null,
           builder: (_, s) {
             final item = ref
                 .read(catalog)
+                .requireValue
                 .where((p) => p.id.toString() == s.pathParameters['id'])
                 .firstOrNull;
             if (item == null) return const LoginScreen();
             return action == 'edit'
-                ? ProductFormScreen(item: item)
+                ? ProductFormScreen(key: editKey, item: item)
                 : SharePreviewScreen(item: item);
           },
         ),

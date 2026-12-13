@@ -121,7 +121,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get session =>
-      'Sample inventory. Changes last for this session and disappear on reload or reset.';
+      'Demo products and photos are stored only in this browser or device.';
 
   @override
   String get demo => 'DEMO';
@@ -218,4 +218,70 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get packs => 'packs';
+
+  @override
+  String get discardQuestion => 'Discard unsaved changes?';
+
+  @override
+  String get discard => 'Discard';
+
+  @override
+  String get resetQuestion => 'Delete changes and restore sample items only?';
+
+  @override
+  String get resetNow => 'Restore samples';
+
+  @override
+  String get resetDone => 'Samples restored';
+
+  @override
+  String get savedHere => 'Product saved locally';
+
+  @override
+  String get saveFailed =>
+      'Could not save. Check available storage and try again.';
+
+  @override
+  String get loadFailed =>
+      'Could not load local inventory. Your data was not replaced.';
+
+  @override
+  String get retryLoad => 'Try again';
+
+  @override
+  String get recount => 'Recount';
+
+  @override
+  String get latestChanges => 'Recent changes';
+
+  @override
+  String get noChanges => 'No changes yet';
+
+  @override
+  String get stockSaved => 'Change saved locally';
+
+  @override
+  String get insufficient => 'Insufficient stock';
+
+  @override
+  String get positiveAmount => 'Enter an amount greater than zero';
+
+  @override
+  String get currentStock => 'Current stock';
+
+  @override
+  String get newTotal => 'New total';
+
+  @override
+  String get reason => 'Reason';
+
+  @override
+  String get confirmChange => 'Confirm change';
+
+  @override
+  String get stockAction => 'Stock';
+
+  @override
+  String get staleCatalog =>
+      'Inventory changed in another tab. Copy your edits and reload before continuing.';
 }

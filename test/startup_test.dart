@@ -1,3 +1,7 @@
+import 'package:inventory_system/features/products/data/catalog_repository.dart';
+
+import 'memory_store.dart';
+
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoLocalizations;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -14,10 +18,13 @@ void main() {
       if (spanish) {
         tester.platformDispatcher.localeTestValue = const Locale('es', 'GT');
         addTearDown(tester.platformDispatcher.clearLocaleTestValue);
-        app.main();
+        app.main(storage: MemoryStore());
       } else {
         await tester.pumpWidget(
-          const ProviderScope(child: StockFlowApp(locale: Locale('en'))),
+          ProviderScope(
+            overrides: [snapshotStore.overrideWithValue(MemoryStore())],
+            child: const StockFlowApp(locale: Locale('en')),
+          ),
         );
       }
       await tester.pumpAndSettle();
